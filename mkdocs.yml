@@ -1,0 +1,27 @@
+site_name: HealthNavigator Documentation
+site_description: Стайлгайд и программа и методика испытаний проекта HealthNavigator
+site_url: https://example.github.io/style-guide-project/
+docs_dir: .
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+
+nav:
+  - Главная: index.md
+  - Стайлгайд: healthnavigator-style-guide.md
+  - Программа и методика испытаний: healthnavigator-pmi.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
