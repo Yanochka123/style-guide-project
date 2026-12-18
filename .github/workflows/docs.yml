@@ -35,7 +35,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Build site
-        run: mkdocs build --strict
+        run: |
+          mkdir -p docs
+          cp healthnavigator-style-guide.md docs/index.md
+          cp healthnavigator-pmi.md docs/healthnavigator-pmi.md
+          mkdocs build --strict
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
