@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+    paths:
+      - healthnavigator-style-guide.md
+      - healthnavigator-pmi.md
+      - mkdocs.yml
+      - requirements.txt
+      - .github/workflows/docs.yml
   workflow_dispatch:
 
 permissions:

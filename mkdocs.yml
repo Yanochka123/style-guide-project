@@ -1,7 +1,7 @@
 site_name: HealthNavigator Documentation
 site_description: Стайлгайд и программа и методика испытаний проекта HealthNavigator
 site_url: https://example.github.io/style-guide-project/
-docs_dir: .
+docs_dir: docs
 
 theme:
   name: material
