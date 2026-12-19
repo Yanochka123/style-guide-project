@@ -1,0 +1,53 @@
+name: HealthNavigator CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: healthnavigator
+          POSTGRES_PASSWORD: ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:ci_only@localhost:5432/healthnavigator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm ci --prefix client
+      - run: npm ci --prefix server
+      - name: Lint JS and JSX
+        run: npx --yes eslint@9.39.1 client/src client/vite.config.js server/src
+      - name: Build client
+        run: npm run build --prefix client
+      - name: Start API and check database and client
+        shell: bash
+        run: |
+          node server/src/index.js &
+          api_pid=$!
+          npm run preview --prefix client -- --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$api_pid" "$preview_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://localhost:3001/api/health | jq -e '.status == "ok"'
+          curl -fsS http://localhost:3001/api/devices | jq -e 'type == "array"'
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://localhost:4173/ | grep -F 'id="root"'
