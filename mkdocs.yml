@@ -1,6 +1,6 @@
 site_name: HealthNavigator Documentation
 site_description: Стайлгайд и программа и методика испытаний проекта HealthNavigator
-https://Yanochka123.github.io/style-guide-project/
+site_url: https://Yanochka123.github.io/style-guide-project/
 docs_dir: docs
 
 theme:
